@@ -1,0 +1,128 @@
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+.site-header { display: flex; align-items: center; justify-content: space-between; padding-block: .8rem; }
+
+/* ---------- Hero: headline on the left, the quest board on the right ---------- */
+.hero { background: var(--teal); color: var(--cream); overflow: hidden; }
+[data-theme="dark"] .hero { background: var(--teal-deep); }
+
+.hero-inner {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 4.5vw, 3.5rem);
+}
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.04; letter-spacing: -.02em; }
+.hero p { max-width: 34ch; margin-block: 1.1rem 1.6rem; font-size: 1.2rem; }
+.hero .btn { --focus: var(--ink); padding: .8rem 1.5rem; font-size: 1.1rem; }
+
+.quest-board svg { width: 100%; height: auto; overflow: visible; }
+.quest-tile { fill: #2f716a; }
+.quest-tile.odd { fill: #3a7f77; }
+.quest-stop { cursor: pointer; }
+.quest-stop .frame { fill: var(--cream); }
+.quest-stop:hover .frame, .quest-stop:focus-visible .frame { fill: var(--coral); }
+.quest-stop:focus-visible { outline: none; }
+.quest-pawn { transition: transform .09s linear; pointer-events: none; }
+.hero .quest-caption { max-width: none; margin: .9rem 0 0; font-size: 1rem; text-align: right; }
+
+/* ---------- Collection ---------- */
+.collection { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; scroll-margin-top: 0; }
+.collection-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.collection h2, .quick h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.filters { display: flex; flex-wrap: wrap; gap: .1rem .3rem; margin-inline: -.7rem; }
+.filters button {
+  min-height: 44px; padding: .3rem .7rem; background: none; border: 0;
+  font-weight: 500; text-decoration: underline transparent 3px; text-underline-offset: .4em;
+}
+.filters button:hover { text-decoration-color: var(--line); }
+.filters button[aria-pressed="true"] { font-weight: 700; text-decoration-color: var(--coral); }
+
+.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--card-bg, var(--surface)); color: var(--card-fg, var(--text));
+  clip-path: var(--stepped);
+}
+.card-art { position: relative; overflow: hidden; }
+.card-art img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .25s ease-out; }
+.card:hover .card-art img { transform: scale(1.04); }
+.card-body { display: flex; flex-direction: column; flex: 1; gap: .5rem; padding: 1.1rem 1.25rem 1.25rem; }
+.card h3 { font-size: 1.55rem; }
+.card-meta { font-size: .95rem; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: auto; padding-top: .6rem; }
+.card-record { font: 400 1.45rem/1.1 var(--pixel); }
+.card .btn { --focus: currentColor; background: var(--card-btn, var(--ink)); color: var(--card-btn-fg, var(--cream)); }
+.card .btn:hover { background: color-mix(in srgb, var(--card-btn, var(--ink)), var(--card-btn-fg, var(--cream)) 18%); }
+/* The play link covers the whole card, so anywhere on it is clickable. */
+.card .btn { clip-path: none; border-radius: 3px; }
+.card .btn::after { content: ""; position: absolute; inset: 0; }
+.card-tag {
+  position: absolute; z-index: 1; top: 14px; left: 14px; padding: .15rem .55rem;
+  background: var(--cream); color: var(--ink); font: 400 1.35rem/1.2 var(--pixel); pointer-events: none;
+}
+.card-soon { font-weight: 700; }
+
+/* Each cabinet gets its own paint job. */
+.card-chess { --card-bg: var(--teal); --card-fg: var(--cream); --card-btn: var(--mustard); --card-btn-fg: var(--ink); }
+.card-pong { --card-bg: var(--ink); --card-fg: var(--cream); --card-btn: var(--coral); --card-btn-fg: var(--ink); }
+
+.card-snake { --card-bg: var(--moss); --card-fg: var(--ink); --card-btn: var(--teal-deep); }
+.card-tic-tac-toe { --card-bg: var(--mustard); --card-fg: var(--ink); }
+.card-2048 { --card-bg: var(--coral); --card-fg: var(--ink); }
+.card-memory-match { --card-bg: var(--mint); --card-fg: var(--ink); --card-btn: var(--teal); }
+
+.card-breakout { --card-bg: #5b2140; --card-fg: var(--cream); --card-btn: var(--mustard); --card-btn-fg: var(--ink); }
+.card-connect-four { --card-bg: #27506b; --card-fg: var(--cream); --card-btn: var(--coral); --card-btn-fg: var(--ink); }
+.card-word-quest { --card-bg: #e8a9a0; --card-fg: var(--ink); --card-btn: #5b2140; }
+.card-minesweeper { --card-bg: #cdbf98; --card-fg: var(--ink); --card-btn: var(--teal); }
+
+/* Some hang their art below the words, so the shelf doesn't march in step. */
+.card-snake .card-art, .card-2048 .card-art, .card-word-quest .card-art { order: 2; }
+
+.game-grid:not(.filtered) .card-featured { grid-column: span 2; grid-row: span 2; }
+.game-grid:not(.filtered) .card-featured .card-art { flex: 1 1 0; min-height: 240px; }
+.game-grid:not(.filtered) .card-featured .card-art img { aspect-ratio: auto; }
+.game-grid:not(.filtered) .card-featured .card-body { flex: none; padding: 1.5rem 1.75rem 1.75rem; }
+.game-grid:not(.filtered) .card-featured h3 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.game-grid:not(.filtered) .card-featured .card-blurb { max-width: 46ch; font-size: 1.15rem; }
+
+/* The featured card fills four places, so the last card stretches to finish its row. */
+@media (min-width: 901px) {
+  .game-grid:not(.filtered) .card:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .game-grid:not(.filtered) .card:last-child:nth-child(3n + 1) { grid-column: span 3; flex-direction: row; }
+  .game-grid:not(.filtered) .card:last-child:nth-child(3n + 1) .card-art { flex: 0 0 calc(66.6% + .2rem); height: 250px; }
+  .game-grid:not(.filtered) .card:last-child:nth-child(3n + 1) .card-art img { aspect-ratio: auto; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .game-grid:not(.filtered) .card:last-child:nth-child(even) { grid-column: span 2; }
+  .game-grid:not(.filtered) .card:last-child:nth-child(even) .card-art img { aspect-ratio: 5 / 2; }
+}
+
+/* ---------- Short on time ---------- */
+.quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.quick-intro p { margin-top: .6rem; color: var(--muted); max-width: 30ch; }
+.quick li + li { border-top: 2px solid var(--line); }
+.quick li a { display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: baseline; gap: 1rem; padding: .95rem .25rem; text-decoration: none; }
+.quick-minutes { font: 400 1.8rem/1 var(--pixel); color: var(--accent); }
+.quick-title { font: 400 1.25rem/1.2 var(--display); }
+.quick a:hover .quick-title { text-decoration: underline 3px; text-underline-offset: .25em; }
+.quick-players { color: var(--muted); }
+
+.site-footer { border-top: 2px solid var(--line); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 2rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero .quest-caption { text-align: left; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 2rem); }
+  .game-grid { grid-template-columns: 1fr; }
+  .game-grid:not(.filtered) .card-featured { grid-column: auto; grid-row: auto; }
+  .quick li a { grid-template-columns: 4.5rem 1fr; }
+  .quick-players { grid-column: 2; }
+}

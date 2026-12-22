@@ -1,0 +1,39 @@
+.game-2048 { --cab: #f6bda8; --cab-dark: #2a1812; --slot: #e59a80; --board: #c9573a; }
+[data-theme="dark"] .game-2048 { --slot: #4a2c22; --board: #5f3527; }
+.game-2048 .game-layout { --stage-width: min(100vw - 2rem - 310px, 100dvh - var(--header-h) - 2rem, 640px); }
+
+.board-2048 { --gap: 2.4%; position: absolute; inset: 0; background: var(--board); container-type: inline-size; }
+/* Positions are in quarters of the area inside the board's padding. */
+.slots, .tiles { position: absolute; inset: 1.2%; }
+.slot, .tile { position: absolute; width: 25%; height: 25%; padding: 1.2%; }
+.slot::before { content: ""; display: block; height: 100%; background: var(--slot); }
+.slot { left: calc(var(--col) * 25%); top: calc(var(--row) * 25%); }
+.tile { left: 0; top: 0; transform: translate(calc(var(--col) * 100%), calc(var(--row) * 100%)); transition: transform .1s ease-out; }
+.tile span {
+  display: grid; place-items: center; height: 100%;
+  background: var(--tile, var(--ink)); color: var(--tile-ink, var(--cream));
+  font: 400 calc(var(--size, 12) * 1cqw)/1 var(--display);
+}
+.tile.new span { animation: appear .14s ease-out .06s backwards; }
+.tile.merged { z-index: 1; }
+.tile.merged span { animation: pop .16s ease-out; }
+@keyframes appear { from { transform: scale(.3); opacity: 0; } }
+@keyframes pop { 50% { transform: scale(1.12); } }
+
+.tile[data-value="2"] { --tile: #f4efe2; --tile-ink: #22211d; }
+.tile[data-value="4"] { --tile: #f0dfae; --tile-ink: #22211d; }
+.tile[data-value="8"] { --tile: #e9b440; --tile-ink: #22211d; }
+.tile[data-value="16"] { --tile: #b9cf7f; --tile-ink: #22211d; }
+.tile[data-value="32"] { --tile: #93b65c; --tile-ink: #22211d; }
+.tile[data-value="64"] { --tile: #a5d3c7; --tile-ink: #22211d; }
+.tile[data-value="128"] { --tile: #3b8077; }
+.tile[data-value="256"] { --tile: #1d5a54; }
+.tile[data-value="512"] { --tile: #8d2f4a; }
+.tile[data-value="1024"] { --tile: #5b2140; }
+.tile[data-value="2048"] { --tile: #22211d; --tile-ink: #e9b440; }
+.tile[data-digits="2"] { --size: 10.5; }
+.tile[data-digits="3"] { --size: 8; }
+.tile[data-digits="4"] { --size: 6.2; }
+.tile[data-digits="5"], .tile[data-digits="6"] { --size: 5.2; }
+
+@media (max-width: 900px) { .game-2048 .game-layout { --stage-width: min(100vw - 2rem, 100dvh - var(--header-h) - 7rem, 560px); } }

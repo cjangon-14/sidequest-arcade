@@ -1,275 +1,73 @@
-# ♔ Web Chess Game
+# SideQuest
 
-A modern, fully functional browser-based chess game with a sleek interface, complete chess rule implementation, and **AI Bot opponent**.
+**A Little Collection of Games.** Quick, classic and strategic games you can play straight in the browser. No accounts, no installs.
 
-## 📋 Project Overview
+| Game | Modes | Highlights |
+| --- | --- | --- |
+| **Chess** | Bot, two players | Full rules with every draw, hints when a piece is stuck, three bot strengths, undo, move history, optional 30-second turns |
+| **Pong** | Computer, two players | Three difficulty levels, play to 5, 7 or 11 |
+| **Snake** | One player | Speeds up as you grow, high score |
+| **Tic-Tac-Toe** | Bot, two players | Three bot strengths; the hard one can't be beaten |
+| **2048** | One player | Undo, best score, saves your game |
+| **Breakout** | One player | Four brick layouts that keep getting faster, high score |
+| **Connect Four** | Bot, two players | Three bot strengths |
+| **Minesweeper** | One player | Three field sizes, safe first click, best times |
+| **Word Quest** | One player | Hidden five-letter words, streaks, saves your game |
+| **Memory Match** | One player | 12, 16 or 24 cards, best times |
 
-## ✨ Features
+Every game works with keyboard, mouse and touch. Theme, sound and scores are remembered in the browser.
 
-### Core Chess Rules
-- ✅ **Legal move validation** with king safety checks
-- ♔ **Castling** (King-side and Queen-side with full validation)
-- ♟️ **Pawn promotion** with piece selection
-- ⚔️ **En passant** capture support
-- 👑 **Check and checkmate** detection
-- 🤝 **Stalemate** detection (draw condition)
-- ♞ **Full piece movement** (all pieces follow standard chess rules)
-- 📌 **Absolute pin detection** (pieces pinned to king cannot move off pin line)
+## Run it
 
-### Game Modes
-- 🎮 **Local PvP** - Play against another player on the same device
-- 🤖 **Play with Bot** - Challenge the AI opponent with **default medium difficulty**
-
-### Game Features
-- 🖱️ **Dual input modes** - Click-to-move or drag-and-drop
-- 📝 **Move history** - Horizontal wrap display with all moves
-- 🔄 **Undo functionality** - Step back moves
-- 🎮 **Instant mode selection** - Switch between PvP and Bot (no difficulty menu)
-- 🎵 **Sound effects** - Audio feedback for moves, captures, and checks
-
-### Modern Design
-- 🌓 **Dark/Light theme toggle** - Persistent theme preference
-- 📱 **Responsive layout** - Optimized for desktop and tablet
-- 🎨 **Minimalist UI** - Clean, professional interface with crisp borders (no shadows)
-- 🎯 **Move indicators** - Color-coded highlights:
-  - 🟨 Yellow = Legal moves
-  - 🔴 Red = Capture moves
-  - 🔵 Blue = Selected piece
-  - 🔴 Red pulsing = King in check
-- 🎉 **Elegant game over modal** - Celebratory display for checkmate/stalemate
-
-### Information Panels
-- **Left panel**: Game status and move history
-- **Right panel**: Game controls and game info
-- **Center**: Chess board with piece positions
-- **Status display**: Real-time game messages
-
-## 🎮 How to Play
-
-### Starting a Game
-1. Open `index.html` in your web browser
-2. Click **New Game** button
-3. Choose your game mode instantly:
-   - **👥 Local PvP**: Play against another human player
-   - **🤖 Play with Bot**: Face off against the AI (medium difficulty)
-4. Game starts immediately
-
-### Making Moves
-1. Click or drag pieces to move them
-2. Legal moves will be highlighted in yellow
-3. Capture moves are highlighted in red
-4. If your king is in check, it will pulse red
-5. Use **Undo** to step back a move anytime
-
-## 🤖 AI Bot Details
-
-### Algorithm
-The bot uses **Minimax algorithm** to calculate optimal moves:
-- Evaluates board state by material count and strategic position
-- Search depth: Medium (default) for balanced gameplay
-
-### Move Evaluation
-Scores are based on:
-- Material value (Pawn=1, Knight/Bishop=3, Rook=5, Queen=9)
-- Checkmate bonus (+1000)
-- Stalemate consideration
-- Check status evaluation
-
-## 🏁 Game Endings
-
-- **Checkmate**: King is in check and has no legal moves
-- **Stalemate**: King is NOT in check but has no legal moves (draw)
-- **New Game**: Start fresh at any time via the New Game button
-
-## 📊 Special Moves
-
-- **Castling**: Move king 2 squares toward rook (if neither has moved and no pieces between)
-- **Pawn Promotion**: When a pawn reaches the opposite end, choose Q/R/B/N
-- **En Passant**: Pawn capture on empty square when opponent's pawn moves 2 squares
-
-## 🎨 Themes
-
-- **Light Mode** (default): Clean, bright interface
-- **Dark Mode**: Deep carbon canvas for comfortable play
-
-Theme preference is automatically saved to your browser.
-
-## 📱 Responsive Design
-
-- **Desktop**: Full three-column layout (left status, center board, right controls)
-- **Tablet**: Optimized stacked layout
-- **Mobile**: Single column with focused board view
-
-## 🛠️ Technologies
-
-- **HTML5** - Semantic structure
-- **CSS3** - Modern styling with CSS variables and animations
-- **JavaScript (Vanilla)** - Complete game logic with AI bot using minimax algorithm
-- **Web Audio API** - Sound effects (optional)
-
-## 🚀 Getting Started
+There is nothing to install and no build step. You need a local web server, because browsers don't load JavaScript modules from `file://`:
 
 ```bash
-# Simply open in a browser
-# No build process or dependencies required!
-open index.html
+npm run dev      # http://localhost:4173 (needs Node 22 or newer)
 ```
 
-Or use Live Server in VS Code for development.
-
-## 📋 Browser Support
-
-- ✅ Chrome/Edge (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Mobile browsers
-
-## 🎓 Code Structure
-
-- `index.html` - Layout and UI elements (includes game mode modal)
-- `style.css` - Modern responsive styling with theme support and modal styles
-- `script.js` - Complete chess game logic, rules engine, and minimax AI
-
-## 🤖 AI Implementation Details
-
-### State Preservation
-- The AI preserves game state during move evaluation
-- Board and player turn are restored after each theoretical move
-- Prevents corrupting the actual game state
-
-### Performance
-- Minimax with strategic evaluation for real-time moves
-- Optimal for medium difficulty gameplay
-
-### Limitations
-- No opening book or endgame tables
-- Doesn't learn from previous games
-- AI set to default medium difficulty for balanced play
-
-## 📝 Notes
-
-- All chess rules are fully implemented
-- Games are not saved (refresh page starts new game)
-- Multiplayer is local (same device)
-- Instant game mode switching between PvP and Bot
-
-## 🤝 Future Enhancement Ideas
-
-- Adjustable AI difficulty selection
-- Opening book database
-- Game replay/analysis
-- Online multiplayer support
-- Move hints for learning
-- Performance stats and move tracking
-
-## 📄 License
-
-This project is open source and available for educational and personal use.
-- 📱 **Responsive layout** - Optimized for desktop and tablet
-- 🎨 **Modern UI** - Clean, professional interface with smooth animations
-- 🎯 **Move indicators** - Color-coded highlights:
-  - 🟨 Yellow = Legal moves
-  - 🔴 Red = Capture moves
-  - 🔵 Blue = Selected piece
-  - 🔴 Red border = King in check
-
-### Information Panels
-- **Left panel**: Current player, timer, and move history
-- **Right panel**: Game controls, statistics, and rules reference
-- **Center**: Chess board with piece positions
-- **Status display**: Real-time game messages (check, checkmate, stalemate, etc.)
-
-## 🎮 How to Play
-
-1. Open `index.html` in your web browser
-2. Click or drag pieces to move them
-3. Legal moves will be highlighted in yellow
-4. Capture moves are highlighted in red
-5. If your king is in check, it will have a red border
-6. Complete your move within 30 seconds
-7. Use "Undo" to step back a move
-8. Use "New Game" to start fresh
-
-## 🔧 Move Controls
-
-- **Click Move**: Click a piece, then click a destination square
-- **Drag Move**: Click and drag a piece to its destination
-- **Visual Feedback**: Pieces show valid move options before moving
-- **Undo**: Go back one move using the Undo button
-- **New Game**: Reset the board and start over
-
-## 🏁 Game Endings
-
-- **Checkmate**: King is in check and has no legal moves
-- **Stalemate**: King is NOT in check but has no legal moves (draw)
-- **Time Out**: Player runs out of time on their turn
-- **New Game**: Start fresh at any time
-
-## 📊 Special Moves
-
-- **Castling**: Move king 2 squares toward rook (if neither has moved and no pieces between)
-- **Pawn Promotion**: When a pawn reaches the opposite end, choose Q/R/B/N
-- **En Passant**: Pawn capture on empty square when opponent's pawn moves 2 squares
-
-## 🎨 Themes
-
-- **Light Mode** (default): Clean, bright interface
-- **Dark Mode**: Easy on the eyes for evening play
-
-Theme preference is automatically saved to your browser.
-
-## 📱 Responsive Design
-
-- Desktop: Full three-panel layout
-- Tablet: Stacked layout with optimized spacing
-- Mobile: Simplified interface optimized for touch
-
-## 🛠️ Technologies
-
-- **HTML5** - Semantic structure
-- **CSS3** - Modern styling with CSS variables and animations
-- **JavaScript** - Complete game logic with no external dependencies
-- **Web Audio API** - Sound effects (optional)
-
-## 🚀 Getting Started
+Any static server works too, such as Live Server in VS Code.
 
 ```bash
-# Simply open in a browser
-# No build process or dependencies required!
-open index.html
+npm test         # rules and bots for every game
+npm run check    # every local link, import and registered game exists
 ```
 
-Or use Live Server in VS Code for development.
+## Deploy
 
-## 📋 Browser Support
+The repository is the site: publish it as it is to any static host. All URLs are relative, so it also works from a subfolder, as on GitHub Pages. The host must redirect `/games/chess` to `/games/chess/`. GitHub Pages does this already; on Vercel, set `"trailingSlash": true`.
 
-- ✅ Chrome/Edge (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Mobile browsers
+## How it's organised
 
-## 🎓 Code Structure
+```
+index.html            homepage
+css/                  base.css (design tokens, buttons), home.css, game.css
+js/
+  registry.js         the list of games; drives the homepage and navigation
+  home.js             game cards and category filters
+  quest-board.js      the board in the hero
+  core/               shared: theme, sound, storage, game shell, canvas
+games/<id>/
+  index.html          the game's page
+  engine.js           rules only: no page, no drawing, easy to test
+  game.js             the interface
+  style.css           the game's colours and layout
+  art.svg             artwork for the homepage
+tests/                engine tests
+archive/              the original chess validator, no longer used
+```
 
-- `index.html` - Layout and UI elements
-- `style.css` - Modern responsive styling with theme support
-- `script.js` - Complete chess game logic and rules engine
+## Add a game
 
-## 📝 Notes
+1. Copy an existing folder in `games/` and rename it. Update the title and description in its `index.html`.
+2. Write the rules in `engine.js` and the interface in `game.js`. `createShell()` from `js/core/shell.js` gives you the header, stage, side panel, instructions and overlays.
+3. Draw a 400 × 300 `art.svg`.
+4. Add an entry to `js/registry.js`, and card colours (`.card-<id>`) to `css/home.css`.
+5. Run `npm test` and `npm run check`.
 
-- All chess rules are fully implemented
-- Games are not saved (refresh page starts new game)
-- Difficulty levels and AI are not implemented
-- Multiplayer is local (same device)
+To announce a game before it's ready, add `art.svg` and a registry entry with `status: "soon"`.
 
-## 🤝 Contributing
+Games store data through `js/core/storage.js`, which keeps each game's stats and settings under its own key.
 
-Feel free to enhance this project with:
-- AI opponent
-- PGN file support
-- Game replay functionality
-- Online multiplayer
-- Mobile app version
+## License
 
-## 📄 License
-
-This project is open source and available for educational and personal use.
+Open source, for educational and personal use.

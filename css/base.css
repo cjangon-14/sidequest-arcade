@@ -1,0 +1,114 @@
+/* SideQuest design system: tokens, type, header and shared controls. */
+:root {
+  /* Constant across themes: the box of paints every game draws from. */
+  --ink: #22211d;
+  --cream: #f4efe2;
+  --teal: #1d5a54;
+  --teal-deep: #17463f;
+  --coral: #f0704f;
+  --brick: #d8492a;
+  --moss: #93b65c;
+  --mustard: #e9b440;
+  --mint: #a5d3c7;
+
+  /* Theme colours */
+  --bg: #f4efe2;
+  --surface: #e8e1cf;
+  --surface-2: #dbd2bc;
+  --text: #22211d;
+  --muted: #615c50;
+  --line: #c9bfa6;
+  --accent: #b83a1d;
+  --focus: #1d5a54;
+
+  --display: "Dela Gothic One", "Arial Black", sans-serif;
+  --body: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+  --pixel: "Jersey 10", "Courier New", monospace;
+
+  /* Stepped pixel corners: the one shape repeated across the site. */
+  --step: 6px;
+  --stepped: polygon(
+    0 calc(var(--step) * 2), var(--step) calc(var(--step) * 2), var(--step) var(--step), calc(var(--step) * 2) var(--step), calc(var(--step) * 2) 0,
+    calc(100% - var(--step) * 2) 0, calc(100% - var(--step) * 2) var(--step), calc(100% - var(--step)) var(--step), calc(100% - var(--step)) calc(var(--step) * 2), 100% calc(var(--step) * 2),
+    100% calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--step) * 2) calc(100% - var(--step)), calc(100% - var(--step) * 2) 100%,
+    calc(var(--step) * 2) 100%, calc(var(--step) * 2) calc(100% - var(--step)), var(--step) calc(100% - var(--step)), var(--step) calc(100% - var(--step) * 2), 0 calc(100% - var(--step) * 2)
+  );
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #151613;
+  --surface: #242622;
+  --surface-2: #373a34;
+  --text: #f1ebdc;
+  --muted: #aaa694;
+  --line: #45483f;
+  --accent: #f58a6d;
+  --focus: #e9b440;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.5 var(--body);
+}
+
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Header pieces ---------- */
+.logo {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font: 400 1.25rem/1 var(--display); text-decoration: none; letter-spacing: -.01em;
+}
+.logo-mark { flex: none; }
+
+.site-tools { display: flex; gap: .25rem; }
+
+.icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  background: none; border: 0; border-radius: 4px;
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --step: 3px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .55rem 1.2rem; border: 0;
+  background: var(--surface-2); color: var(--text);
+  font: 700 1rem/1.1 var(--body); text-decoration: none;
+  clip-path: var(--stepped);
+}
+.btn:hover { background: color-mix(in srgb, var(--surface-2), var(--text) 14%); }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+/* clip-path hides outlines, so focus is drawn inside the button instead. */
+.btn:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+
+.btn-primary { background: var(--coral); color: var(--ink); }
+.btn-primary:hover { background: #ff8a6b; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

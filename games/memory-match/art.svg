@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <path fill="#a5d3c7" d="M0 0h400v300H0z"/>
+  <g transform="rotate(-13 130 160)"><path fill="#1d5a54" d="M78 78h104v146H78z"/><path fill="none" stroke="#f4efe2" stroke-width="5" d="M90 90h80v122H90z"/><path fill="#e9b440" d="M118 163h12v12h-12zM130 163h12v12h-12zM130 151h12v12h-12zM118 127h12v12h-12zM118 139h12v12h-12z"/></g>
+  <g transform="rotate(5 205 150)"><path fill="#22211d" d="M158 74h104v146H158z" opacity=".18"/><path fill="#f4efe2" d="M152 68h104v146H152z"/><circle cx="204" cy="118" r="20" fill="none" stroke="#e4532f" stroke-width="12"/><path fill="#e4532f" d="M198 138h12v52h-12zM210 158h16v11h-16zM210 177h16v11h-16z"/></g>
+  <g transform="rotate(17 290 170)"><path fill="#22211d" d="M244 98h104v146H244z" opacity=".18"/><path fill="#f4efe2" d="M238 92h104v146H238z"/><circle cx="290" cy="142" r="20" fill="none" stroke="#e4532f" stroke-width="12"/><path fill="#e4532f" d="M284 162h12v52h-12zM296 182h16v11h-16zM296 201h16v11h-16z"/></g>
+</svg>

@@ -1,0 +1,25 @@
+.game-memory-match { --cab: #c5e2d9; --cab-dark: #16262a; --columns: 4; --rows: 4; }
+.game-memory-match[data-level="easy"] { --aspect: 1.333; --rows: 3; }
+.game-memory-match[data-level="hard"] { --aspect: 1.5; --columns: 6; }
+.game-memory-match .game-layout { --stage-width: min(100vw - 2rem - 310px, (100dvh - var(--header-h) - 2rem) * var(--aspect), 860px); }
+
+.cards { display: grid; grid-template: repeat(var(--rows), 1fr) / repeat(var(--columns), 1fr); gap: clamp(6px, 1.2vw, 12px); width: 100%; height: 100%; }
+.memory-card { min-width: 0; min-height: 0; padding: 0; border: 0; background: none; perspective: 700px; }
+.memory-card .faces { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .28s ease-out; }
+.memory-card.open .faces { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; }
+.face svg { width: 62%; height: 62%; }
+.face.back { background: var(--teal); box-shadow: inset 0 0 0 5px var(--teal), inset 0 0 0 7px #a5d3c7; }
+.memory-card:not(.open):hover .back { background: #28716a; }
+.face.front { background: #fffaf0; transform: rotateY(180deg); }
+.memory-card.matched .front { background: #e9dba9; }
+.memory-card.matched { cursor: default; }
+.memory-card.matched .front { box-shadow: inset 0 0 0 4px var(--mustard); }
+
+@media (max-width: 900px) {
+  .game-memory-match .game-layout { --stage-width: min(100vw - 2rem, (100dvh - var(--header-h) - 7rem) * var(--aspect), 640px); }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .game-memory-match[data-level="hard"] { --aspect: .72; --columns: 4; --rows: 6; }
+  .game-memory-match[data-level="easy"] { --aspect: .8; --columns: 3; --rows: 4; }
+}

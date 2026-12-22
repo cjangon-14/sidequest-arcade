@@ -1,138 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Chess Game</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideQuest: A Little Collection of Games</title>
+  <meta name="description" content="Quick games, clever challenges, and timeless classics. Pick something and play, right in your browser.">
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;500;700&family=Jersey+10&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/home.js"></script>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="header-content">
-      <h1>♔ Chess Game ♔</h1>
-      <div class="header-controls">
-        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light theme">
-          <span class="theme-icon">🌙</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <header class="site-header wrap" id="site-header"></header>
 
-  <!-- Game Mode Dialog -->
-  <div id="game-mode-dialog" class="modal hidden">
-    <div class="modal-content">
-      <h2>Select Game Mode</h2>
-      
-      <div class="mode-selector">
-        <button class="mode-btn" onclick="startPvPGame()">
-          <span>👥</span> Local PvP
-        </button>
-        <button class="mode-btn" onclick="startBotGame()">
-          <span>🤖</span> Play with Bot
-        </button>
-      </div>
-
-      <button class="btn btn-secondary close-btn" onclick="closeGameModeDialog()">
-        Cancel
-      </button>
-    </div>
-  </div>
-  <!-- Game Over Modal -->
-  <div id="game-over-modal" class="modal hidden">
-    <div class="modal-content game-over-content">
-      <h2 id="game-over-title">Game Over</h2>
-      <div id="game-over-message" class="game-over-message"></div>
-      <div class="game-over-actions">
-        <button class="btn btn-primary" onclick="showGameModeDialog()">
-          <span>🔄</span> New Game
-        </button>
-        <button class="btn btn-secondary" onclick="closeGameOverModal()">
-          <span>✓</span> Close
-        </button>
-      </div>
-    </div>
-  </div>
-  <!-- Main Container -->
-  <div class="main-container">
-    <!-- Left Sidebar - Info Panel -->
-    <aside class="info-panel">
-      <div class="panel-section">
-        <h3>Game Status</h3>
-        <div id="turn-indicator" class="turn-indicator">White to Move</div>
-        <div class="timer-display">
-          <span class="timer-label">Time:</span>
-          <span id="timer" class="timer-value">30</span>s
+  <main>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <div>
+          <h1>Find Your Next Little Obsession.</h1>
+          <p>Quick games, clever challenges, and timeless classics. Pick something and play.</p>
+          <a class="btn btn-primary" href="#games">Browse the games</a>
         </div>
+        <div class="quest-board" id="quest-board"></div>
       </div>
+    </section>
 
-      <div class="panel-section">
-        <h3>Move History</h3>
-        <div id="move-history" class="move-history">
-          <p class="empty-state">No moves yet</p>
-        </div>
+    <section class="collection wrap" id="games" aria-labelledby="games-title">
+      <div class="collection-head">
+        <h2 id="games-title">The collection</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter games by category"></div>
       </div>
-    </aside>
+      <div class="game-grid" id="game-grid"></div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <noscript>SideQuest needs JavaScript to run its games.</noscript>
+    </section>
 
-    <!-- Center - Board -->
-    <div class="board-container">
-      <div class="chessboard" id="chessboard"></div>
-      <div id="game-message" class="game-message"></div>
+    <section class="quick wrap" aria-labelledby="quick-title">
+      <div class="quick-intro">
+        <h2 id="quick-title">Short on time?</h2>
+        <p>These fit in a coffee break. Probably.</p>
+      </div>
+      <ol id="quick-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SideQuest. A Little Collection of Games.</span>
+      <span>No accounts. Your scores stay in this browser.</span>
     </div>
-
-    <!-- Right Sidebar - Controls -->
-    <aside class="control-panel">
-      <div class="panel-section">
-        <h3>Controls</h3>
-        <button class="btn btn-primary" onclick="showGameModeDialog()">
-          <span>🔄</span> New Game
-        </button>
-        <button class="btn btn-secondary" onclick="undoMove()">
-          <span>↶</span> Undo
-        </button>
-      </div>
-
-      <div class="panel-section">
-        <h3>Game Info</h3>
-        <div class="info-grid">
-          <div class="info-item">
-            <span class="label">Mode:</span>
-            <span id="game-mode" class="value">Local PvP</span>
-          </div>
-          <div class="info-item">
-            <span class="label">Difficulty:</span>
-            <span id="game-difficulty" class="value">-</span>
-          </div>
-          <div class="info-item">
-            <span class="label">Moves:</span>
-            <span id="move-count" class="value">0</span>
-          </div>
-          <div class="info-item">
-            <span class="label">Status:</span>
-            <span id="game-status" class="value">Playing</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-section">
-        <h3>Rules</h3>
-        <div class="rules-text">
-          <p>• Click or drag pieces to move</p>
-          <p>• Yellow = valid moves</p>
-          <p>• Red = capture</p>
-          <p>• Blue = selected piece</p>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Bulletproof Chess Validator Scripts -->
-  <script src="moveValidator.js"></script>
-  <script src="validatorIntegration.js"></script>
-  <script src="validatorTests.js"></script>
-  <!-- Main Game Script -->
-  <script src="script.js"></script>
+  </footer>
 </body>
-
 </html>

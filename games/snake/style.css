@@ -1,0 +1,10 @@
+.game-snake {
+  --cab: #cddaa9; --cab-dark: #171e12;
+  --grass: #9cbd66; --grass-2: #92b45b; --snake: #1d5a54; --stripe: #4b958b;
+}
+[data-theme="dark"] .game-snake { --grass: #2f4023; --grass-2: #293a1e; --snake: #a5d3c7; --stripe: #5f9e90; }
+
+.dpad { display: none; grid-template: ". up ." 60px "left down right" 60px / 76px 76px 76px; gap: 6px; justify-content: center; }
+.dpad button { border: 0; background: var(--surface-2); font-size: 1.5rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.dpad button:active { background: var(--coral); color: var(--ink); }
+@media (pointer: coarse) { .dpad { display: grid; } }

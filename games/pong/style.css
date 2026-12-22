@@ -1,0 +1,3 @@
+.game-pong { --aspect: 1.6; --cab: #e0d3bd; --cab-dark: #171815; }
+.game-pong .stage { background: #22211d; touch-action: none; }
+[data-theme="dark"] .game-pong .stage { background: #26271f; }

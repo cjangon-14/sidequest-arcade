@@ -1,0 +1,2 @@
+.game-breakout { --aspect: 1.143; --cab: #e6c9d1; --cab-dark: #21131b; }
+.game-breakout .stage { background: #3d1a2e; touch-action: none; }
